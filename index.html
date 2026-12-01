@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love U ❤</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: linear-gradient(135deg, #ffd6e0 0%, #ffb3c6 50%, #ff8fab 100%);
+    font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 22px;
+    padding: 36px 30px;
+    text-align: center;
+    box-shadow: 0 14px 40px rgba(180, 40, 90, 0.3);
+  }
+
+  .big-heart {
+    font-size: 64px;
+    display: inline-block;
+    animation: beat 1.2s infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.2); }
+  }
+
+  h1 {
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 46px;
+    color: #d6336c;
+    margin: 6px 0 18px;
+  }
+
+  .to { color: #a61e4d; font-weight: bold; margin-bottom: 14px; font-size: 18px; }
+
+  .letter {
+    color: #444;
+    line-height: 1.9;
+    font-size: 16px;
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .question {
+    color: #d6336c;
+    font-weight: bold;
+    font-size: 19px;
+    margin: 22px 0 20px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .buttons button {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+    transition: transform .15s;
+    font-family: inherit;
+  }
+
+  #yes { background: #e64980; }
+  #yes:hover { transform: scale(1.1); }
+  #no  { background: #868e96; position: relative; }
+
+  #result {
+    display: none;
+    color: #d6336c;
+    font-size: 22px;
+    font-weight: bold;
+    line-height: 1.7;
+  }
+
+  .heart {
+    position: fixed;
+    bottom: -40px;
+    z-index: 1;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="big-heart">💖</div>
+    <h1>I Love U</h1>
+
+    <div id="letter">
+      <p class="to">ជូនចំពោះ <span id="name">មនុស្សជាទីស្រលាញ់</span> 🌹</p>
+
+      <p class="letter">
+        បងមិនដឹងថាត្រូវចាប់ផ្តើមនិយាយពីអ្វីមុនទេ
+        ប៉ុន្តែចាប់តាំងពីថ្ងៃដែលបងបានស្គាល់អូន ជីវិតរបស់បងកាន់តែមានពណ៌ស្រស់ស្អាត។
+        ស្នាមញញឹមរបស់អូនធ្វើឱ្យថ្ងៃធម្មតាក្លាយជាថ្ងៃដ៏ពិសេសសម្រាប់បងជានិច្ច។
+      </p>
+
+      <p class="letter">
+        រាល់ពេលដែលបងគិតដល់អូន បេះដូងបងលោតញាប់ដោយមិនដឹងខ្លួន។
+        បងចង់ជាមនុស្សដែលនៅក្បែរអូនពេលអូនសប្បាយ
+        ចង់ជាស្មាឱ្យអូនផ្អៀងពេលអូនហត់នឿយ
+        ហើយចង់ថែរក្សាអូនឱ្យបានល្អបំផុតពេញមួយជីវិត។
+      </p>
+
+      <p class="letter">
+        ថ្ងៃនេះបងសូមសារភាពតាមបេះដូងដោយស្មោះថា៖
+        <b style="color:#d6336c">បងស្រលាញ់អូន ❤ (I Love U)</b>
+      </p>
+
+      <p class="question">តើអូនព្រមធ្វើជាមនុស្សពិសេសក្នុងជីវិតបងទេ? 🥺</p>
+
+      <div class="buttons">
+        <button id="yes">ព្រម 💕</button>
+        <button id="no">មិនព្រម</button>
+      </div>
+    </div>
+
+    <p id="result">
+      អរគុណអូនច្រើន! 🥰<br>
+      បងនឹងស្រលាញ់ និងថែរក្សាអូនជារៀងរហូត ❤
+    </p>
+  </div>
+
+<script>
+  // ✏️ ដាក់ឈ្មោះមនុស្សដែលអ្នកស្រលាញ់នៅទីនេះ
+  const LOVER_NAME = "";
+  if (LOVER_NAME) document.getElementById('name').textContent = LOVER_NAME;
+
+  const yes = document.getElementById('yes');
+  const no  = document.getElementById('no');
+
+  // ប៊ូតុង "មិនព្រម" រត់គេចពេលចុចជិត
+  function dodge() {
+    const x = (Math.random() - 0.5) * 220;
+    const y = (Math.random() - 0.5) * 120;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+    yes.style.fontSize = (parseFloat(getComputedStyle(yes).fontSize) + 2) + 'px';
+  }
+  no.addEventListener('mouseover', dodge);
+  no.addEventListener('touchstart', function (e) { e.preventDefault(); dodge(); });
+  no.addEventListener('click', dodge);
+
+  yes.addEventListener('click', function () {
+    document.getElementById('letter').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+    for (let i = 0; i < 40; i++) setTimeout(spawnHeart, i * 80);
+  });
+
+  function spawnHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['❤','💖','💕','💗','🌹'][Math.floor(Math.random() * 5)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (18 + Math.random() * 28) + 'px';
+    h.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8000);
+  }
+
+  // បេះដូងអណ្តែតផ្ទៃខាងក្រោយ
+  setInterval(spawnHeart, 900);
+</script>
+
+</body>
+</html>
