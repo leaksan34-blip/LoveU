@@ -15,7 +15,8 @@
     padding: 16px;
     background: linear-gradient(135deg, #ffd6e0 0%, #ffb3c6 50%, #ff8fab 100%);
     font-family: "Khmer OS Battambang", "Noto Sans Khmer", Arial, sans-serif;
-    overflow: hidden;
+    overflow-x: hidden;
+    min-height: 100dvh;
   }
 
   .card {
@@ -43,7 +44,7 @@
 
   h1 {
     font-family: "Brush Script MT", "Segoe Script", cursive;
-    font-size: 46px;
+    font-size: clamp(34px, 10vw, 46px);
     color: #d6336c;
     margin: 6px 0 18px;
   }
@@ -67,10 +68,12 @@
 
   .buttons {
     position: relative;
-    height: 60px;
+    min-height: 60px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 20px;
+    align-items: center;
+    gap: 14px 20px;
   }
 
   .buttons button {
@@ -97,6 +100,27 @@
     line-height: 1.7;
   }
 
+  .contact { margin-top: 22px; }
+  .contact-title { font-size: 17px; color: #a61e4d; margin-bottom: 12px; }
+
+  .tg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    background: #229ed9;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    text-decoration: none;
+    word-break: break-all;
+    transition: transform .15s, filter .2s;
+  }
+  .tg-btn:hover { transform: scale(1.05); filter: brightness(1.08); }
+
+  .tg-phone { margin-top: 12px; font-size: 16px; color: #555; font-weight: normal; }
+
   .heart {
     position: fixed;
     bottom: -40px;
@@ -107,6 +131,27 @@
 
   @keyframes floatUp {
     to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .card { padding: 28px 20px; border-radius: 18px; }
+    .big-heart { font-size: 52px; }
+    .letter { font-size: 15px; line-height: 1.8; }
+    .question { font-size: 17px; }
+    #result { font-size: 19px; }
+    .buttons button { padding: 12px 24px; font-size: 16px; }
+  }
+
+  @media (max-width: 360px) {
+    .card { padding: 22px 14px; }
+    .letter { font-size: 14px; }
+    .buttons button { width: 100%; }
+  }
+
+  @media (min-width: 1024px) {
+    .card { max-width: 540px; padding: 44px 40px; }
+    .letter { font-size: 17px; }
   }
 </style>
 </head>
@@ -145,10 +190,23 @@
       </div>
     </div>
 
-    <p id="result">
-      អរគុណអូនច្រើន! 🥰<br>
-      បងនឹងស្រលាញ់ និងថែរក្សាអូនជារៀងរហូត ❤
-    </p>
+    <div id="result">
+      <p>
+        អរគុណអូនច្រើន! 🥰<br>
+        បងនឹងស្រលាញ់ និងថែរក្សាអូនជារៀងរហូត ❤
+      </p>
+
+      <div class="contact">
+        <p class="contact-title">នេះជា Telegramបង💌</p>
+        <a id="tgLink" class="tg-btn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M9.78 15.17l-.4 4.2c.57 0 .82-.25 1.12-.54l2.69-2.57 5.58 4.09c1.02.57 1.74.27 2-.95l3.62-16.97c.33-1.5-.54-2.08-1.53-1.71L1.6 10.8c-1.45.57-1.43 1.39-.25 1.76l5.45 1.7L19.4 6.3c.6-.4 1.15-.18.7.22"/>
+          </svg>
+          <span id="tgText">@username</span>
+        </a>
+        <p id="tgPhone" class="tg-phone"></p>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -156,12 +214,36 @@
   const LOVER_NAME = "";
   if (LOVER_NAME) document.getElementById('name').textContent = LOVER_NAME;
 
+  // ✏️ ព័ត៌មាន Telegram របស់អ្នក (បំពេញមួយ ឬទាំងពីរ)
+  const TELEGRAM_USERNAME = "Hxa_lukii";   // ឧ. "dara123" (មិនបាច់ដាក់ @)
+  const TELEGRAM_PHONE    = "";                // ឧ. "+85512345678"
+
+  (function setupContact() {
+    const link  = document.getElementById('tgLink');
+    const text  = document.getElementById('tgText');
+    const phone = document.getElementById('tgPhone');
+    const user  = TELEGRAM_USERNAME.replace('@', '').trim();
+    const tel   = TELEGRAM_PHONE.trim();
+
+    if (user) {
+      link.href = 'https://t.me/' + encodeURIComponent(user);
+      text.textContent = '@' + user;
+    } else if (tel) {
+      link.href = 'https://t.me/' + tel.replace(/\s+/g, '');
+      text.textContent = 'Telegram';
+    } else {
+      document.querySelector('.contact').style.display = 'none';
+    }
+    if (tel) phone.textContent = '📞 ' + tel;
+  })();
+
   const yes = document.getElementById('yes');
   const no  = document.getElementById('no');
 
   // ប៊ូតុង "មិនព្រម" រត់គេចពេលចុចជិត
   function dodge() {
-    const x = (Math.random() - 0.5) * 220;
+    const range = Math.min(220, window.innerWidth * 0.4);
+    const x = (Math.random() - 0.5) * range;
     const y = (Math.random() - 0.5) * 120;
     no.style.transform = `translate(${x}px, ${y}px)`;
     yes.style.fontSize = (parseFloat(getComputedStyle(yes).fontSize) + 2) + 'px';
